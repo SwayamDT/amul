@@ -46,15 +46,6 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
 .page.active { display:block; }
 .hidden { display:none !important; }
 
-/* ── AMUL MARK ── */
-.amul-mark { display:inline-flex; flex-direction:column; align-items:center; }
-.amul-box { background:var(--yellow); border:2.5px solid var(--red); border-radius:8px; padding:6px 18px 4px; line-height:1; }
-.amul-word { font-family:'Sora',sans-serif; font-weight:800; color:var(--red); font-size:26px; letter-spacing:3px; line-height:1; }
-.amul-sub { font-size:7px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-top:4px; font-family:'DM Sans',sans-serif; }
-.amul-mark.sm .amul-box { padding:4px 12px 3px; border-width:2px; border-radius:6px; }
-.amul-mark.sm .amul-word { font-size:18px; letter-spacing:2px; }
-.amul-mark.sm .amul-sub { font-size:6px; }
-
 /* ── BADGES ── */
 .badge { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:.3px; white-space:nowrap; }
 .badge-red    { background:var(--red-dim);   color:var(--red);   }
@@ -272,9 +263,7 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
     
     <div class="md-auth-card">
       <div style="text-align:center;margin-bottom:24px;">
-        <div class="amul-mark" style="display:inline-flex;">
-          <div class="amul-box"><div class="amul-word">Amul</div><div class="amul-sub">The Taste of India</div></div>
-        </div>
+        <img src="image.png" alt="Amul Logo" style="height: 56px; width: auto; object-fit: contain;">
       </div>
       <h1 style="text-align:center; font-family:'Sora', sans-serif; font-size:24px; font-weight:600; color:var(--ink); margin-bottom:8px;">Sign in</h1>
       <p style="text-align:center; font-size:14px; color:var(--ink-3); margin-bottom:32px;">to continue to Franchise System</p>
@@ -293,7 +282,7 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
-        <div class="amul-mark sm"><div class="amul-box"><div class="amul-word">Amul</div><div class="amul-sub">The Taste of India</div></div></div>
+        <img src="image.png" alt="Amul Logo" style="height: 32px; width: auto; object-fit: contain;">
         <div><div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--ink);">Manager Access</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;">IISER Mohali Campus Store</div></div>
       </div>
       <div style="font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:12px;">Enter your 4-digit PIN</div>
@@ -464,7 +453,7 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
 
 <div id="own-page" class="page">
   <div class="app-header">
-    <div class="amul-mark sm"><div class="amul-box"><div class="amul-word">Amul</div><div class="amul-sub">The Taste of India</div></div></div>
+    <img src="image.png" alt="Amul Logo" style="height: 32px; width: auto; object-fit: contain;">
     <div style="display:flex;align-items:center;gap:12px;">
       <div class="lang-toggle">
         <button class="lang-opt on" id="le" onclick="setLang('en')">EN</button>
