@@ -8,34 +8,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --red:        #CE1126;
-  --red-dim:    #F9ECED;
-  --red-mid:    #E8B3B8;
-  --amber:      #C96800;
-  --amber-dim:  #FDF4E7;
-  --yellow:     #FFB612;
-  --green:      #1B7F4A;
-  --green-dim:  #E6F4ED;
-  --blue:       #1657A8;
-  --blue-dim:   #E6EEF9;
-  --ink:        #111827;
-  --ink-2:      #374151;
+  --red:        #D32F2F;
+  --red-dim:    #FDECEA;
+  --red-mid:    #F8BBD0;
+  --amber:      #E65100;
+  --amber-dim:  #FFF3E0;
+  --yellow:     #FFC107;
+  --green:      #2E7D32;
+  --green-dim:  #E8F5E9;
+  --blue:       #1565C0;
+  --blue-dim:   #E3F2FD;
+  --ink:        #1F2937;
+  --ink-2:      #4B5563;
   --ink-3:      #6B7280;
   --ink-4:      #9CA3AF;
   --rule:       #E5E7EB;
-  --rule-soft:  #F3F4F6;
+  --rule-soft:  #F9FAFB;
   --surface:    #FFFFFF;
-  --canvas:     #F9FAFB;
-  --r-sm:       5px;
-  --r:          8px;
-  --r-lg:       12px;
-  --sh-xs: 0 1px 2px rgba(17,24,39,.05);
-  --sh-sm: 0 1px 6px rgba(17,24,39,.08);
-  --sh-md: 0 4px 16px rgba(17,24,39,.10);
+  --canvas:     #F3F4F6;
+  --r-sm:       8px;
+  --r:          12px;
+  --r-lg:       16px;
+  --sh-xs: 0 1px 2px rgba(17,24,39,.03);
+  --sh-sm: 0 4px 12px rgba(17,24,39,.05);
+  --sh-md: 0 8px 24px rgba(17,24,39,.08);
+  --sh-lg: 0 16px 32px rgba(17,24,39,.08);
 }
 *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
 html { scroll-behavior:smooth; }
-body { font-family:'DM Sans',sans-serif; background:var(--canvas); color:var(--ink); font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+body { font-family:'DM Sans',sans-serif; background:var(--canvas); color:var(--ink); font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased; }
 button,input,select,textarea { font-family:inherit; }
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
@@ -47,291 +48,255 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
 
 /* ── AMUL MARK ── */
 .amul-mark { display:inline-flex; flex-direction:column; align-items:center; }
-.amul-box { background:var(--yellow); border:2.5px solid var(--red); border-radius:6px; padding:5px 16px 3px; line-height:1; }
-.amul-word { font-family:'Sora',sans-serif; font-weight:800; color:var(--red); font-size:24px; letter-spacing:3px; line-height:1; }
-.amul-sub { font-size:6.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-top:3px; font-family:'DM Sans',sans-serif; }
-.amul-mark.sm .amul-box { padding:3px 11px 2px; border-width:2px; border-radius:5px; }
-.amul-mark.sm .amul-word { font-size:16px; letter-spacing:2px; }
-.amul-mark.sm .amul-sub { font-size:5.5px; }
+.amul-box { background:var(--yellow); border:2.5px solid var(--red); border-radius:8px; padding:6px 18px 4px; line-height:1; }
+.amul-word { font-family:'Sora',sans-serif; font-weight:800; color:var(--red); font-size:26px; letter-spacing:3px; line-height:1; }
+.amul-sub { font-size:7px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-top:4px; font-family:'DM Sans',sans-serif; }
+.amul-mark.sm .amul-box { padding:4px 12px 3px; border-width:2px; border-radius:6px; }
+.amul-mark.sm .amul-word { font-size:18px; letter-spacing:2px; }
+.amul-mark.sm .amul-sub { font-size:6px; }
 
 /* ── BADGES ── */
-.badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:3px; font-size:10.5px; font-weight:700; letter-spacing:.3px; white-space:nowrap; }
+.badge { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; letter-spacing:.3px; white-space:nowrap; }
 .badge-red    { background:var(--red-dim);   color:var(--red);   }
 .badge-amber  { background:var(--amber-dim); color:var(--amber); }
 .badge-green  { background:var(--green-dim); color:var(--green); }
 .badge-blue   { background:var(--blue-dim);  color:var(--blue);  }
-.badge-gray   { background:var(--rule-soft); color:var(--ink-3); }
-.badge-yellow { background:#FFF7E0; color:#7A4F00; }
+.badge-gray   { background:var(--rule); color:var(--ink-3); }
+.badge-yellow { background:#FFF8E1; color:#F57F17; }
 
 /* ── STATUS DOTS ── */
-.dot { display:inline-block; width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 .dot-green { background:var(--green); } .dot-red   { background:var(--red);   }
 .dot-amber { background:var(--amber); } .dot-gray  { background:var(--ink-4); }
 .dot-blue  { background:var(--blue);  }
 
 /* ── HEADER ── */
-.app-header { height:54px; background:var(--surface); border-bottom:1px solid var(--rule); display:flex; align-items:center; justify-content:space-between; padding:0 18px; position:sticky; top:0; z-index:200; }
-.hdr-name { font-family:'Sora',sans-serif; font-weight:700; font-size:13.5px; color:var(--ink); }
-.hdr-sub  { font-size:11px; color:var(--ink-3); margin-top:1px; }
+.app-header { height:64px; background:var(--surface); border-bottom:1px solid var(--rule); display:flex; align-items:center; justify-content:space-between; padding:0 20px; position:sticky; top:0; z-index:200; box-shadow:var(--sh-xs); }
+.hdr-name { font-family:'Sora',sans-serif; font-weight:700; font-size:15px; color:var(--ink); }
+.hdr-sub  { font-size:12px; color:var(--ink-3); margin-top:2px; }
 
 /* ── BOTTOM NAV ── */
-.bottom-nav { position:fixed; bottom:0; left:0; right:0; height:58px; background:var(--surface); border-top:1px solid var(--rule); display:flex; z-index:200; }
-.nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:none; background:none; cursor:pointer; color:var(--ink-4); font-size:10px; font-weight:600; letter-spacing:.3px; text-transform:uppercase; transition:color .15s; padding:0; position:relative; }
-.nav-btn svg { width:17px; height:17px; stroke-width:1.8; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; height:70px; background:var(--surface); border-top:1px solid var(--rule); display:flex; z-index:200; box-shadow:0 -2px 10px rgba(0,0,0,0.02); }
+.nav-btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:none; background:none; cursor:pointer; color:var(--ink-4); font-size:11px; font-weight:600; letter-spacing:.3px; transition:color .15s; padding:0; position:relative; }
+.nav-btn svg { width:22px; height:22px; stroke-width:2; }
 .nav-btn.active { color:var(--red); }
-.nav-btn.active::after { content:''; position:absolute; top:0; left:25%; right:25%; height:2px; background:var(--red); border-radius:0 0 2px 2px; }
+.nav-btn.active::after { content:''; position:absolute; top:0; left:30%; right:30%; height:3px; background:var(--red); border-radius:0 0 4px 4px; }
 
 /* ── CONTENT ── */
-.content { padding:0 0 66px; }
+.content { padding:0 0 90px; }
 .panel { display:none; }
 .panel.active { display:block; }
 
 /* ── CARD ── */
-.card { background:var(--surface); border:1px solid var(--rule); border-radius:var(--r); box-shadow:var(--sh-xs); }
-.card-pad { padding:16px 18px; }
+.card { background:var(--surface); border:1px solid var(--rule); border-radius:var(--r); box-shadow:var(--sh-sm); }
+.card-pad { padding:20px 22px; }
 
 /* ── SECTION HEADER ── */
-.sec-hdr { display:flex; align-items:center; justify-content:space-between; padding:14px 18px 10px; }
-.sec-title { font-family:'Sora',sans-serif; font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:var(--ink-3); }
+.sec-hdr { display:flex; align-items:center; justify-content:space-between; padding:20px 20px 12px; }
+.sec-title { font-family:'Sora',sans-serif; font-size:13px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-2); }
 
 /* ── LABEL ── */
-.lbl { font-size:11px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-3); }
+.lbl { font-size:12px; font-weight:600; letter-spacing:.3px; color:var(--ink-3); }
 
 /* ── STAT CARDS ── */
-.stat-grid { display:grid; gap:10px; padding:14px 16px; }
+.stat-grid { display:grid; gap:12px; padding:16px 20px; }
 .stat-grid.g2 { grid-template-columns:1fr 1fr; }
-.stat-card { padding:14px 15px; }
-.stat-lbl { font-size:10.5px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-3); margin-bottom:6px; }
-.stat-val { font-family:'Sora',sans-serif; font-weight:700; font-size:21px; color:var(--ink); line-height:1; }
-.stat-sub { font-size:11.5px; color:var(--ink-3); margin-top:5px; }
+.stat-card { padding:18px 20px; border:none; box-shadow:var(--sh-sm); }
+.stat-lbl { font-size:12px; font-weight:600; color:var(--ink-3); margin-bottom:8px; }
+.stat-val { font-family:'Sora',sans-serif; font-weight:700; font-size:24px; color:var(--ink); line-height:1; }
+.stat-sub { font-size:12px; color:var(--ink-3); margin-top:8px; }
 
 /* ── FORM ── */
-.fg { margin-bottom:12px; }
-.fl { display:block; font-size:11px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-3); margin-bottom:4px; }
+.fg { margin-bottom:16px; }
+.fl { display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:6px; }
 .fi, .fs {
-  width:100%; padding:9px 12px;
-  border:1px solid var(--rule); border-radius:var(--r-sm);
-  font-family:'DM Sans',sans-serif; font-size:13.5px; color:var(--ink);
+  width:100%; padding:12px 16px;
+  border:1.5px solid var(--rule); border-radius:var(--r-sm);
+  font-family:'DM Sans',sans-serif; font-size:14px; color:var(--ink);
   background:var(--surface); outline:none;
-  transition:border-color .15s; appearance:none;
+  transition:all .2s; appearance:none;
 }
-.fi:focus, .fs:focus { border-color:var(--red); }
+.fi:focus, .fs:focus { border-color:var(--red); box-shadow:0 0 0 3px var(--red-dim); }
 .fi::placeholder { color:var(--ink-4); }
-.fhint { font-size:11.5px; color:var(--ink-3); margin-top:4px; }
+.fhint { font-size:12px; color:var(--ink-3); margin-top:6px; }
 
 /* ── BUTTONS ── */
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 16px; border-radius:var(--r-sm); font-size:13px; font-weight:600; cursor:pointer; border:1px solid transparent; transition:all .15s; line-height:1; white-space:nowrap; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:var(--r-sm); font-size:14px; font-weight:600; cursor:pointer; border:1px solid transparent; transition:all .2s; line-height:1; white-space:nowrap; }
 .btn:active { transform:scale(.98); }
-.btn-primary { background:var(--red); color:#fff; border-color:var(--red); box-shadow:0 1px 4px rgba(206,17,38,.2); }
-.btn-primary:hover { background:#b80e20; }
-.btn-secondary { background:var(--surface); color:var(--ink-2); border-color:var(--rule); }
-.btn-secondary:hover { border-color:var(--ink-3); }
-.btn-ghost { background:transparent; color:var(--ink-3); border:none; padding:6px 10px; }
-.btn-ghost:hover { color:var(--ink); }
-.btn-full { width:100%; padding:11px; font-size:13.5px; }
-.btn-sm { padding:6px 12px; font-size:11.5px; }
+.btn-primary { background:var(--red); color:#fff; border-color:var(--red); box-shadow:0 2px 8px rgba(211,47,47,.25); }
+.btn-primary:hover { background:#B71C1C; box-shadow:0 4px 12px rgba(211,47,47,.3); }
+.btn-secondary { background:var(--surface); color:var(--ink); border-color:var(--rule); }
+.btn-secondary:hover { border-color:var(--ink-3); background:var(--canvas); }
+.btn-ghost { background:transparent; color:var(--ink-3); border:none; padding:8px 12px; }
+.btn-ghost:hover { color:var(--ink); background:var(--canvas); border-radius:var(--r-sm); }
+.btn-full { width:100%; padding:14px; font-size:15px; }
+.btn-sm { padding:8px 14px; font-size:13px; }
 
 /* ── PRODUCT LIST ── */
-.search-bar { display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-sm); padding:8px 12px; margin:12px 16px 10px; }
-.search-bar input { flex:1; border:none; background:transparent; font-size:13.5px; color:var(--ink); outline:none; }
+.search-bar { display:flex; align-items:center; gap:10px; background:var(--surface); border:1.5px solid var(--rule); border-radius:var(--r); padding:10px 16px; margin:16px 20px 12px; transition:border-color .2s; }
+.search-bar:focus-within { border-color:var(--red); }
+.search-bar input { flex:1; border:none; background:transparent; font-size:14px; color:var(--ink); outline:none; }
 .search-bar input::placeholder { color:var(--ink-4); }
 .search-icon { color:var(--ink-3); flex-shrink:0; }
-.cat-bar { display:flex; gap:5px; overflow-x:auto; padding:0 16px 10px; scrollbar-width:none; }
+.cat-bar { display:flex; gap:8px; overflow-x:auto; padding:0 20px 16px; scrollbar-width:none; }
 .cat-bar::-webkit-scrollbar { display:none; }
-.cat-chip { flex-shrink:0; padding:5px 13px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid var(--rule); background:var(--surface); color:var(--ink-3); transition:all .15s; white-space:nowrap; }
-.cat-chip.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.cat-chip { flex-shrink:0; padding:8px 16px; border-radius:24px; font-size:13px; font-weight:600; cursor:pointer; border:1px solid var(--rule); background:var(--surface); color:var(--ink-2); transition:all .2s; white-space:nowrap; }
+.cat-chip.on { background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:var(--sh-xs); }
 
-.prod-item { display:flex; align-items:center; justify-content:space-between; padding:11px 16px; border-bottom:1px solid var(--rule-soft); cursor:pointer; transition:background .12s; }
+.prod-item { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--rule); cursor:pointer; transition:background .2s; }
+.prod-item:last-child { border-bottom:none; }
 .prod-item:hover { background:var(--canvas); }
-.prod-item.sel { background:#FEF6F7; border-left:3px solid var(--red); padding-left:13px; }
-.prod-item.oos { opacity:.5; cursor:not-allowed; }
-.prod-item.low { border-left:2px solid var(--amber); padding-left:14px; }
-.pi-name { font-size:13.5px; font-weight:600; color:var(--ink); }
-.pi-meta { font-size:11px; color:var(--ink-3); margin-top:1px; }
-.pi-right { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
-.pi-price { font-family:'Sora',sans-serif; font-size:14px; font-weight:700; color:var(--ink); }
+.prod-item.sel { background:var(--red-dim); border-left:4px solid var(--red); padding-left:16px; }
+.prod-item.oos { opacity:.6; cursor:not-allowed; }
+.prod-item.low { border-left:3px solid var(--amber); padding-left:17px; }
+.pi-name { font-size:14.5px; font-weight:600; color:var(--ink); }
+.pi-meta { font-size:12px; color:var(--ink-3); margin-top:3px; }
+.pi-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.pi-price { font-family:'Sora',sans-serif; font-size:15px; font-weight:700; color:var(--ink); }
 
-/* ── SALE CONFIRM ── */
-.sale-confirm { background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--red); border-radius:var(--r); padding:16px 16px 14px; margin:0 16px 16px; box-shadow:var(--sh-sm); }
-.sc-name  { font-family:'Sora',sans-serif; font-size:15px; font-weight:700; }
-.sc-sub   { font-size:11.5px; color:var(--ink-3); margin-top:2px; margin-bottom:14px; }
-.qty-row  { display:flex; align-items:center; border:1px solid var(--rule); border-radius:var(--r-sm); overflow:hidden; margin-bottom:12px; }
-.qty-btn  { width:42px; height:42px; border:none; background:var(--canvas); font-size:18px; cursor:pointer; color:var(--ink-2); transition:background .12s; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.qty-btn:active { background:var(--rule); }
-.qty-val  { flex:1; text-align:center; font-family:'Sora',sans-serif; font-size:18px; font-weight:800; color:var(--ink); }
-.total-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0 12px; border-top:1px solid var(--rule-soft); }
-.total-lbl { font-size:11.5px; font-weight:600; color:var(--ink-3); text-transform:uppercase; letter-spacing:.5px; }
-.total-val { font-family:'Sora',sans-serif; font-size:20px; font-weight:800; color:var(--red); }
+/* ── CART / SALE CONFIRM ── */
+.sale-confirm { background:var(--surface); border:1px solid var(--rule); border-top:4px solid var(--red); border-radius:var(--r); padding:20px; margin:0 20px 20px; box-shadow:var(--sh-md); }
+.cart-item-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--rule-soft); }
+.cart-qty-btn { width:28px; height:28px; border-radius:50%; border:1px solid var(--rule); background:var(--surface); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; font-weight:600; color:var(--ink-2); transition:all .2s; }
+.cart-qty-btn:active { background:var(--canvas); transform:scale(.9); }
+.total-row { display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-top:1px solid var(--rule); margin-top:8px; }
+.total-lbl { font-size:13px; font-weight:600; color:var(--ink-3); }
+.total-val { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; color:var(--red); }
 
 /* ── STOCK TABLE ── */
-.stk-section { margin-bottom:4px; }
-.stk-sec-hdr { display:flex; align-items:center; gap:8px; padding:10px 18px 6px; }
-.stk-ssh { font-family:'Sora',sans-serif; font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
-.stk-row { display:flex; align-items:center; justify-content:space-between; padding:11px 18px; border-bottom:1px solid var(--rule-soft); }
+.stk-section { margin-bottom:16px; border:none; box-shadow:var(--sh-sm); }
+.stk-sec-hdr { display:flex; align-items:center; gap:10px; padding:16px 20px 10px; }
+.stk-ssh { font-family:'Sora',sans-serif; font-size:13px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+.stk-row { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid var(--rule); }
+.stk-row:last-child { border-bottom:none; }
 .stk-row:hover { background:var(--canvas); }
-.stk-name { font-size:13.5px; font-weight:600; }
-.stk-sub  { font-size:11px; color:var(--ink-3); margin-top:1px; }
-.stk-num  { font-family:'Sora',sans-serif; font-size:16px; font-weight:800; }
+.stk-name { font-size:14.5px; font-weight:600; }
+.stk-sub  { font-size:12px; color:var(--ink-3); margin-top:3px; }
+.stk-num  { font-family:'Sora',sans-serif; font-size:18px; font-weight:800; }
 
 /* ── INSIGHT ROWS ── */
-.ins-row { display:flex; align-items:flex-start; gap:11px; padding:12px 16px; border-radius:var(--r-sm); margin-bottom:6px; border-left:3px solid transparent; }
-.ins-row.critical { background:var(--red-dim);   border-left-color:var(--red);   }
-.ins-row.warning  { background:var(--amber-dim); border-left-color:var(--amber); }
-.ins-row.positive { background:var(--green-dim); border-left-color:var(--green); }
-.ins-row.info     { background:var(--blue-dim);  border-left-color:var(--blue);  }
-.ins-row.neutral  { background:var(--rule-soft); border-left-color:var(--rule);  }
-.ins-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:4px; }
+.ins-row { display:flex; align-items:flex-start; gap:14px; padding:16px 20px; border-radius:var(--r); margin-bottom:10px; border-left:4px solid transparent; background:var(--surface); box-shadow:var(--sh-xs); border:1px solid var(--rule); }
+.ins-row.critical { background:var(--red-dim);   border-left-color:var(--red); border-color:transparent;  }
+.ins-row.warning  { background:var(--amber-dim); border-left-color:var(--amber); border-color:transparent; }
+.ins-row.positive { background:var(--green-dim); border-left-color:var(--green); border-color:transparent; }
+.ins-row.info     { background:var(--blue-dim);  border-left-color:var(--blue); border-color:transparent;  }
+.ins-row.neutral  { background:var(--canvas); border-left-color:var(--ink-4);  }
+.ins-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:5px; }
 .id-red   { background:var(--red);   } .id-amber { background:var(--amber); }
 .id-green { background:var(--green); } .id-blue  { background:var(--blue);  }
 .id-gray  { background:var(--ink-4); }
-.ins-title { font-size:13px; font-weight:600; color:var(--ink); line-height:1.4; }
-.ins-desc  { font-size:12px; color:var(--ink-2); margin-top:3px; line-height:1.5; }
-.ins-tag   { display:inline-block; margin-top:6px; padding:2px 8px; border-radius:3px; font-size:10px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; }
+.ins-title { font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.4; }
+.ins-desc  { font-size:13px; color:var(--ink-2); margin-top:6px; line-height:1.5; }
+.ins-tag   { display:inline-block; margin-top:10px; padding:4px 10px; border-radius:4px; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; }
 
 /* ── CHART ── */
-.chart-bars { display:flex; align-items:flex-end; gap:4px; height:68px; }
-.cbar-wrap  { flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; }
-.cbar { width:100%; border-radius:3px 3px 0 0; background:var(--red); opacity:.65; transition:height .6s cubic-bezier(.4,0,.2,1); min-height:3px; }
+.chart-bars { display:flex; align-items:flex-end; gap:6px; height:80px; }
+.cbar-wrap  { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.cbar { width:100%; border-radius:4px 4px 0 0; background:var(--red); opacity:.5; transition:height .6s cubic-bezier(.4,0,.2,1); min-height:4px; }
 .cbar.today { opacity:1; }
-.cbar-lbl   { font-size:10px; color:var(--ink-3); font-weight:600; }
+.cbar-lbl   { font-size:11px; color:var(--ink-3); font-weight:600; }
 
 /* ── DEMAND GRID ── */
-.dmd-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 16px; }
-.dmd-cell { padding:14px; border-radius:var(--r-sm); }
-.dmd-num  { font-family:'Sora',sans-serif; font-size:26px; font-weight:800; line-height:1; }
-.dmd-lbl  { font-size:11px; font-weight:600; letter-spacing:.4px; text-transform:uppercase; color:var(--ink-3); margin-top:3px; }
+.dmd-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 20px; }
+.dmd-cell { padding:18px; border-radius:var(--r); border:1px solid rgba(0,0,0,0.05); }
+.dmd-num  { font-family:'Sora',sans-serif; font-size:28px; font-weight:800; line-height:1; }
+.dmd-lbl  { font-size:12px; font-weight:600; color:var(--ink-2); margin-top:6px; }
 
 /* ── HEALTH BAR ── */
-.hbar-row   { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
-.hbar-lbl   { font-size:12.5px; font-weight:500; color:var(--ink-2); min-width:76px; }
-.hbar-track { flex:1; height:5px; background:var(--rule); border-radius:3px; overflow:hidden; }
-.hbar-fill  { height:100%; border-radius:3px; transition:width .6s ease; }
-.hbar-val   { font-size:12px; font-weight:700; color:var(--ink); min-width:32px; text-align:right; font-family:'Sora',sans-serif; }
+.hbar-row   { display:flex; align-items:center; gap:16px; margin-bottom:16px; }
+.hbar-lbl   { font-size:14px; font-weight:600; color:var(--ink); min-width:80px; }
+.hbar-track { flex:1; height:8px; background:var(--rule); border-radius:4px; overflow:hidden; }
+.hbar-fill  { height:100%; border-radius:4px; transition:width .6s ease; }
+.hbar-val   { font-size:14px; font-weight:700; color:var(--ink); min-width:40px; text-align:right; font-family:'Sora',sans-serif; }
 
 /* ── LANG TOGGLE ── */
-.lang-toggle { display:flex; border:1px solid var(--rule); border-radius:5px; overflow:hidden; }
-.lang-opt { padding:4px 10px; font-size:11.5px; font-weight:700; cursor:pointer; border:none; background:transparent; color:var(--ink-3); transition:all .15s; }
-.lang-opt.on { background:var(--red); color:#fff; }
+.lang-toggle { display:flex; border:1px solid var(--rule); border-radius:6px; overflow:hidden; background:var(--surface); }
+.lang-opt { padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer; border:none; background:transparent; color:var(--ink-3); transition:all .2s; }
+.lang-opt.on { background:var(--ink); color:#fff; }
 
 /* ── MODAL ── */
-.overlay { position:fixed; inset:0; background:rgba(10,16,28,.52); backdrop-filter:blur(6px); display:flex; align-items:flex-end; justify-content:center; z-index:500; }
-.sheet { background:var(--surface); border-radius:14px 14px 0 0; padding:24px 22px 42px; width:100%; max-width:480px; animation:rise .26s cubic-bezier(.4,0,.2,1); }
-@keyframes rise { from{transform:translateY(28px);opacity:0;} to{transform:translateY(0);opacity:1;} }
-.sheet-handle { width:32px; height:3px; background:var(--rule); border-radius:2px; margin:0 auto 22px; }
+.overlay { position:fixed; inset:0; background:rgba(17,24,39,.6); backdrop-filter:blur(8px); display:flex; align-items:flex-end; justify-content:center; z-index:500; }
+.sheet { background:var(--surface); border-radius:24px 24px 0 0; padding:28px 24px 48px; width:100%; max-width:480px; animation:rise .3s cubic-bezier(.4,0,.2,1); box-shadow:0 -10px 40px rgba(0,0,0,0.1); }
+@keyframes rise { from{transform:translateY(40px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+.sheet-handle { width:40px; height:4px; background:var(--rule); border-radius:2px; margin:0 auto 28px; }
 
 /* ── PIN ── */
-.pin-row { display:flex; gap:9px; justify-content:center; margin-bottom:22px; }
-.pin-cell { width:52px; height:60px; border:1.5px solid var(--rule); border-radius:var(--r-sm); display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-size:20px; font-weight:700; color:var(--ink); background:var(--canvas); transition:border-color .15s; }
+.pin-row { display:flex; gap:12px; justify-content:center; margin-bottom:28px; }
+.pin-cell { width:56px; height:64px; border:2px solid var(--rule); border-radius:var(--r); display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-size:24px; font-weight:700; color:var(--ink); background:var(--surface); transition:all .2s; }
 .pin-cell.filled { border-color:var(--red); background:var(--red-dim); }
-.pin-cell.sm { width:40px; height:48px; font-size:16px; }
-.numpad { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
-.key { background:var(--canvas); border:1px solid var(--rule); border-radius:var(--r-sm); padding:13px 0; font-family:'Sora',sans-serif; font-size:17px; font-weight:600; cursor:pointer; color:var(--ink); transition:all .12s; text-align:center; }
-.key:active { background:var(--rule); transform:scale(.96); }
-.key.del { font-size:12px; }
-.key.ok  { background:var(--red); color:#fff; border-color:var(--red); font-size:12px; font-weight:700; }
+.pin-cell.sm { width:44px; height:52px; font-size:18px; border-radius:var(--r-sm); }
+.numpad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.key { background:var(--surface); border:1px solid var(--rule); border-radius:var(--r); padding:16px 0; font-family:'Sora',sans-serif; font-size:20px; font-weight:600; cursor:pointer; color:var(--ink); transition:all .2s; text-align:center; box-shadow:var(--sh-xs); }
+.key:active { background:var(--canvas); transform:scale(.95); }
+.key.del { font-size:16px; }
+.key.ok  { background:var(--red); color:#fff; border-color:var(--red); font-size:14px; font-weight:700; box-shadow:0 4px 12px rgba(211,47,47,.2); }
 
-/* ── LANDING ── */
-.land-wrap { width:100%; max-width:420px; }
-.store-card { background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-lg); padding:18px; margin-bottom:16px; box-shadow:var(--sh-sm); }
-.store-id-badge { display:inline-flex; align-items:center; gap:5px; background:var(--red); color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.5px; padding:2px 9px; border-radius:3px; margin-bottom:10px; }
-.store-name-lg { font-family:'Sora',sans-serif; font-size:16px; font-weight:700; margin-bottom:3px; }
-.store-loc { font-size:12px; color:var(--ink-3); }
-.store-meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; padding-top:12px; border-top:1px solid var(--rule); }
-.mc-lbl { font-size:10.5px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-3); }
-.mc-val { font-size:13.5px; font-weight:700; color:var(--ink); margin-top:2px; }
-.login-btn { width:100%; padding:14px 17px; border-radius:var(--r); border:1px solid transparent; cursor:pointer; font-family:'DM Sans',sans-serif; display:flex; align-items:center; justify-content:space-between; transition:all .15s; }
-.login-btn:active { transform:scale(.99); }
-.lb-mgr { background:var(--red); color:#fff; border-color:var(--red); box-shadow:0 2px 12px rgba(206,17,38,.2); }
-.lb-mgr:hover { background:#b80e20; }
-.lb-own { background:var(--surface); color:var(--ink); border-color:var(--rule); box-shadow:var(--sh-xs); }
-.lb-own:hover { border-color:var(--ink-3); }
-
-/* ── SPOILAGE ── */
-.sp-row { display:flex; justify-content:space-between; align-items:center; padding:10px 18px; border-bottom:1px solid var(--rule-soft); }
-.sp-row:hover { background:var(--canvas); }
-.sp-name { font-size:13px; font-weight:600; }
-.sp-meta { font-size:11px; color:var(--ink-3); margin-top:1px; }
-.sp-loss { font-family:'Sora',sans-serif; font-size:13.5px; font-weight:700; color:var(--red); }
+/* ── GOOGLE INSPIRED LANDING ── */
+.md-auth-card { background:var(--surface); border-radius:24px; padding:48px 32px; box-shadow:var(--sh-lg); width:100%; max-width:400px; border:1px solid rgba(0,0,0,0.05); }
+.md-pill-btn { border-radius:24px; padding:12px 24px; font-size:15px; font-weight:600; display:flex; justify-content:center; align-items:center; width:100%; transition:all .2s; cursor:pointer; }
+.md-primary { background:var(--ink); color:#fff; border:none; box-shadow:var(--sh-sm); }
+.md-primary:hover { background:var(--ink-2); box-shadow:var(--sh-md); }
+.md-secondary { background:transparent; color:var(--ink); border:1px solid var(--rule); }
+.md-secondary:hover { background:var(--canvas); border-color:var(--ink-4); }
 
 /* ── ALERT BANNER ── */
-.alert-banner { display:flex; align-items:flex-start; gap:9px; padding:10px 15px; margin:10px 16px 0; border-radius:var(--r-sm); font-size:12.5px; font-weight:500; }
-.ab-r { background:var(--red-dim); border-left:3px solid var(--red); color:var(--ink-2); }
-.ab-title { font-weight:700; color:var(--ink); margin-bottom:1px; }
+.alert-banner { display:flex; align-items:flex-start; gap:12px; padding:14px 18px; margin:12px 20px 0; border-radius:var(--r); font-size:13.5px; background:var(--surface); border:1px solid var(--rule); box-shadow:var(--sh-sm); border-left:4px solid var(--red); }
+.ab-title { font-weight:700; color:var(--ink); margin-bottom:4px; }
 
 /* ── NEW PRODUCT FORM ── */
-.new-prod-toggle { display:flex; align-items:center; justify-content:center; gap:7px; padding:9px; border:1.5px dashed var(--rule); border-radius:var(--r-sm); cursor:pointer; color:var(--ink-3); font-size:12.5px; font-weight:600; transition:all .15s; background:transparent; width:100%; margin-top:4px; }
-.new-prod-toggle:hover { border-color:var(--red); color:var(--red); }
-.new-prod-box { background:var(--canvas); border:1px solid var(--rule); border-radius:var(--r-sm); padding:14px; margin-top:8px; }
-.np-title { font-family:'Sora',sans-serif; font-size:12.5px; font-weight:700; margin-bottom:12px; color:var(--ink); }
+.new-prod-toggle { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px; border:1.5px dashed var(--rule); border-radius:var(--r); cursor:pointer; color:var(--ink-3); font-size:14px; font-weight:600; transition:all .2s; background:var(--canvas); width:100%; margin-top:8px; }
+.new-prod-toggle:hover { border-color:var(--red); color:var(--red); background:var(--red-dim); }
+.new-prod-box { background:var(--surface); border:1px solid var(--rule); border-radius:var(--r); padding:18px; margin-top:12px; box-shadow:var(--sh-xs); }
+.np-title { font-family:'Sora',sans-serif; font-size:14px; font-weight:700; margin-bottom:16px; color:var(--ink); }
 
 /* ── TOAST ── */
-.toast { position:fixed; bottom:72px; left:50%; transform:translateX(-50%) translateY(6px); padding:9px 18px; border-radius:5px; font-size:13px; font-weight:600; color:#fff; opacity:0; transition:all .22s ease; z-index:999; white-space:nowrap; pointer-events:none; box-shadow:var(--sh-md); }
+.toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(10px); padding:12px 24px; border-radius:8px; font-size:14px; font-weight:600; color:#fff; opacity:0; transition:all .3s cubic-bezier(.4,0,.2,1); z-index:999; white-space:nowrap; pointer-events:none; box-shadow:var(--sh-md); }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-.t-success { background:var(--green); } .t-error { background:var(--red); } .t-warning { background:var(--amber); }
+.t-success { background:var(--ink); } .t-error { background:var(--red); } .t-warning { background:var(--amber); }
 
 /* ── RESPONSIVE ── */
 @media(min-width:600px) {
   .stat-grid.g2 { grid-template-columns:repeat(4,1fr); }
-  .sheet { border-radius:12px; margin-bottom:36px; }
+  .sheet { border-radius:24px; margin-bottom:40px; }
 }
 @media(min-width:960px) {
-  .content, .app-header { max-width:760px; margin-left:auto; margin-right:auto; }
+  .content, .app-header { max-width:840px; margin-left:auto; margin-right:auto; }
+  .bottom-nav { max-width:840px; margin-left:auto; margin-right:auto; left:0; right:0; border-radius:12px 12px 0 0; border:1px solid var(--rule); border-bottom:none; }
 }
 </style>
 </head>
 <body>
 
-<!-- ══════════ LANDING ══════════ -->
 <div id="landing-page" class="page active">
-  <div style="min-height:100vh;background:var(--canvas);display:flex;align-items:center;justify-content:center;padding:24px 18px;">
-    <div class="land-wrap">
+  <div style="min-height:100vh;background:var(--canvas);display:flex;align-items:center;justify-content:center;padding:32px 20px;">
+    
+    <div class="md-auth-card">
       <div style="text-align:center;margin-bottom:24px;">
-        <div class="amul-mark" style="display:inline-flex;margin-bottom:10px;">
+        <div class="amul-mark" style="display:inline-flex;">
           <div class="amul-box"><div class="amul-word">Amul</div><div class="amul-sub">The Taste of India</div></div>
         </div>
-        <div style="font-size:11.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-3);">Franchise Management System</div>
       </div>
-
-      <div class="store-card">
-        <div class="store-id-badge"><span style="width:5px;height:5px;background:#fff;border-radius:50%;display:inline-block;"></span>&nbsp;S001 — Active</div>
-        <div class="store-name-lg">IISER Mohali Campus Store</div>
-        <div class="store-loc">Knowledge City, Sector 81, SAS Nagar, Punjab — 140306</div>
-        <div class="store-meta-grid">
-          <div><div class="mc-lbl">Manager</div><div class="mc-val">Rahul Sharma</div></div>
-          <div><div class="mc-lbl">Status</div><div class="mc-val" style="color:var(--green);">Active</div></div>
-          <div><div class="mc-lbl">Today's Revenue</div><div class="mc-val" id="land-rev">—</div></div>
-          <div><div class="mc-lbl">SKUs Tracked</div><div class="mc-val" id="land-sku">12</div></div>
-        </div>
+      <h1 style="text-align:center; font-family:'Sora', sans-serif; font-size:24px; font-weight:600; color:var(--ink); margin-bottom:8px;">Sign in</h1>
+      <p style="text-align:center; font-size:14px; color:var(--ink-3); margin-bottom:32px;">to continue to Franchise System</p>
+      
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <button class="md-pill-btn md-primary" onclick="showM('mgr-modal')">Manager Sign In</button>
+        <button class="md-pill-btn md-secondary" onclick="showM('own-modal')">Owner Sign In</button>
       </div>
-
-      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
-        <button class="login-btn lb-mgr" onclick="showM('mgr-modal')">
-          <div style="display:flex;flex-direction:column;align-items:flex-start;">
-            <div style="font-size:10.5px;opacity:.8;margin-bottom:1px;">IISER Mohali Campus Store</div>
-            <div style="font-size:15px;font-weight:700;">Manager Login</div>
-          </div>
-          <div style="font-size:16px;">&#8594;</div>
-        </button>
-        <button class="login-btn lb-own" onclick="showM('own-modal')">
-          <div style="display:flex;flex-direction:column;align-items:flex-start;">
-            <div style="font-size:10.5px;color:var(--ink-3);margin-bottom:1px;">All Stores Overview</div>
-            <div style="font-size:15px;font-weight:700;">Owner Dashboard</div>
-          </div>
-          <div style="font-size:16px;color:var(--ink-3);">&#8594;</div>
-        </button>
-      </div>
-      <div style="text-align:center;font-size:11px;color:var(--ink-4);">AMF-IISER-2024 &nbsp;&middot;&nbsp; v1.0 Prototype</div>
+      
+      <div style="text-align:center;font-size:12px;color:var(--ink-4);font-weight:500; margin-top:32px;">IISER Mohali &nbsp;&middot;&nbsp; Store S001</div>
     </div>
+
   </div>
 
   <div id="mgr-modal" class="overlay hidden" onclick="if(event.target===this)hideM('mgr-modal')">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div style="display:flex;align-items:center;gap:13px;margin-bottom:18px;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
         <div class="amul-mark sm"><div class="amul-box"><div class="amul-word">Amul</div><div class="amul-sub">The Taste of India</div></div></div>
-        <div><div style="font-family:'Sora',sans-serif;font-size:17px;font-weight:700;">Manager Access</div><div style="font-size:12px;color:var(--ink-3);margin-top:1px;">IISER Mohali Campus Store</div></div>
+        <div><div style="font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:var(--ink);">Manager Access</div><div style="font-size:13px;color:var(--ink-3);margin-top:2px;">IISER Mohali Campus Store</div></div>
       </div>
-      <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px;">Enter your 4-digit PIN</div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink-2);margin-bottom:12px;">Enter your 4-digit PIN</div>
       <div class="pin-row" id="pin-cells">
         <div class="pin-cell" id="pc0">—</div><div class="pin-cell" id="pc1">—</div>
         <div class="pin-cell" id="pc2">—</div><div class="pin-cell" id="pc3">—</div>
@@ -342,15 +307,15 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
         <div class="key" onclick="kp('7')">7</div><div class="key" onclick="kp('8')">8</div><div class="key" onclick="kp('9')">9</div>
         <div class="key del" onclick="kpDel()">&#9003;</div><div class="key" onclick="kp('0')">0</div><div class="key ok" onclick="kpOK()">Enter</div>
       </div>
-      <div style="text-align:center;font-size:11.5px;color:var(--ink-3);margin-top:12px;">Demo PIN: <strong style="color:var(--ink-2);">1234</strong></div>
+      <div style="text-align:center;font-size:13px;color:var(--ink-3);margin-top:20px;">Demo PIN: <strong style="color:var(--ink);">1234</strong></div>
     </div>
   </div>
 
   <div id="own-modal" class="overlay hidden" onclick="if(event.target===this)hideM('own-modal')">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div style="font-family:'Sora',sans-serif;font-size:17px;font-weight:700;margin-bottom:3px;">Owner Dashboard</div>
-      <div style="font-size:12.5px;color:var(--ink-3);margin-bottom:20px;">Enter your 6-digit passcode</div>
+      <div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:700;margin-bottom:6px;color:var(--ink);">Owner Dashboard</div>
+      <div style="font-size:14px;font-weight:600;color:var(--ink-3);margin-bottom:24px;">Enter your 6-digit passcode</div>
       <div class="pin-row" id="own-cells">
         <div class="pin-cell sm" id="oc0">—</div><div class="pin-cell sm" id="oc1">—</div>
         <div class="pin-cell sm" id="oc2">—</div><div class="pin-cell sm" id="oc3">—</div>
@@ -362,32 +327,30 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
         <div class="key" onclick="op('7')">7</div><div class="key" onclick="op('8')">8</div><div class="key" onclick="op('9')">9</div>
         <div class="key del" onclick="opDel()">&#9003;</div><div class="key" onclick="op('0')">0</div><div class="key ok" onclick="opOK()">Enter</div>
       </div>
-      <div style="text-align:center;font-size:11.5px;color:var(--ink-3);margin-top:12px;">Demo Passcode: <strong style="color:var(--ink-2);">123456</strong></div>
+      <div style="text-align:center;font-size:13px;color:var(--ink-3);margin-top:20px;">Demo Passcode: <strong style="color:var(--ink);">123456</strong></div>
     </div>
   </div>
 </div>
 
-<!-- ══════════ MANAGER PAGE ══════════ -->
 <div id="mgr-page" class="page">
   <div class="app-header">
     <div>
       <div class="hdr-name">IISER Mohali Store</div>
       <div class="hdr-sub"><span id="sess-lbl">MORNING SESSION</span> &nbsp;&middot;&nbsp; Rahul Sharma</div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div style="display:flex;align-items:center;gap:16px;">
       <div style="text-align:right;">
-        <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-3);">Today</div>
-        <div style="font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:var(--ink);" id="mgr-rev">&#8377;0</div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-3);">Today</div>
+        <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:var(--ink);" id="mgr-rev">&#8377;0</div>
       </div>
-      <button class="btn btn-ghost" onclick="goLand()" style="font-size:12px;padding:5px 9px;border:1px solid var(--rule);border-radius:var(--r-sm);color:var(--ink-3);">Exit</button>
+      <button class="btn btn-secondary btn-sm" onclick="goLand()">Exit</button>
     </div>
   </div>
 
   <div class="content">
-    <!-- SALE PANEL -->
     <div class="panel active" id="panel-sale">
       <div class="search-bar">
-        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" id="srch-inp" placeholder="Search products..." oninput="filterP()">
       </div>
       <div class="cat-bar" id="cat-bar">
@@ -397,27 +360,27 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
         <div class="cat-chip" onclick="setCat('BEVERAGE',this)">Beverages</div>
         <div class="cat-chip" onclick="setCat('SNACK',this)">Snacks</div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px 8px;">
-        <div class="lbl">Products</div>
-        <div id="p-count" style="font-size:11.5px;color:var(--ink-3);"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 20px 12px;">
+        <div class="lbl">Product Directory</div>
+        <div id="p-count" style="font-size:13px;font-weight:500;color:var(--ink-3);"></div>
       </div>
-      <div class="card" style="margin:0 16px;overflow:hidden;">
+      
+      <div id="sale-box" style="margin-top:0;"></div>
+
+      <div class="card" style="margin:0 20px 20px;overflow:hidden;border:none;">
         <div id="prod-list"></div>
       </div>
-      <div id="sale-box" style="margin-top:10px;"></div>
     </div>
 
-    <!-- STOCK PANEL -->
     <div class="panel" id="panel-stock">
-      <div style="height:8px;"></div>
+      <div style="height:12px;"></div>
       <div id="stk-list"></div>
     </div>
 
-    <!-- ADD STOCK PANEL -->
     <div class="panel" id="panel-addstock">
-      <div style="padding:14px 16px;">
-        <div class="card card-pad" style="margin-bottom:10px;">
-          <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;margin-bottom:14px;color:var(--ink);">Stock Entry</div>
+      <div style="padding:20px;">
+        <div class="card card-pad" style="margin-bottom:16px;">
+          <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin-bottom:20px;color:var(--ink);">Stock Entry</div>
           <div class="fg">
             <label class="fl">Select Existing Product</label>
             <select class="fs" id="as-prod" onchange="asExpiry()">
@@ -428,25 +391,25 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
           <div id="np-form" class="new-prod-box hidden">
             <div class="np-title">New Product Details</div>
             <div class="fg"><label class="fl">Product Name</label><input type="text" class="fi" id="np-name" placeholder="e.g. Amul Ghee 500g"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               <div class="fg"><label class="fl">Category</label><select class="fs" id="np-cat"><option value="DAIRY">Dairy</option><option value="ICE_CREAM">Ice Cream</option><option value="BEVERAGE">Beverage</option><option value="SNACK">Snack</option></select></div>
               <div class="fg"><label class="fl">MRP (&#8377;)</label><input type="number" class="fi" id="np-mrp" placeholder="0"></div>
             </div>
             <div class="fg"><label class="fl">Shelf Life (Days)</label><input type="number" class="fi" id="np-shelf" placeholder="e.g. 7"><div class="fhint">Used to auto-calculate expiry date on future stock entries.</div></div>
-            <button class="btn btn-secondary btn-full btn-sm" style="margin-top:2px;" onclick="addNewProd()">Add Product to System</button>
+            <button class="btn btn-secondary btn-full btn-sm" style="margin-top:8px;" onclick="addNewProd()">Add Product to System</button>
           </div>
         </div>
 
         <div class="card card-pad">
-          <div style="font-family:'Sora',sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;color:var(--ink);">Stock Details</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="font-family:'Sora',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px;color:var(--ink);">Batch Details</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div class="fg"><label class="fl">Quantity</label><input type="number" class="fi" id="as-qty" value="12" min="1"></div>
             <div class="fg"><label class="fl">Batch Date</label><input type="date" class="fi" id="as-batch"></div>
           </div>
-          <div id="as-exp-row" class="hidden" style="margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:7px;padding:8px 11px;background:var(--green-dim);border-radius:var(--r-sm);">
+          <div id="as-exp-row" class="hidden" style="margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--green-dim);border-radius:var(--r-sm);border:1px solid rgba(46,125,50,0.1);">
               <span class="dot dot-green"></span>
-              <span style="font-size:12px;font-weight:600;color:var(--green);" id="as-exp-txt">Expiry computed</span>
+              <span style="font-size:13px;font-weight:600;color:var(--green);" id="as-exp-txt">Expiry computed</span>
             </div>
           </div>
           <div class="fg"><label class="fl">Notes (Optional)</label><input type="text" class="fi" id="as-notes" placeholder="e.g. Cold chain maintained"></div>
@@ -455,25 +418,24 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
       </div>
     </div>
 
-    <!-- SPOILAGE PANEL -->
     <div class="panel" id="panel-spoilage">
-      <div style="padding:14px 16px;">
-        <div class="card card-pad" style="margin-bottom:10px;">
-          <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;margin-bottom:14px;">Log Discard / Spoilage</div>
+      <div style="padding:20px;">
+        <div class="card card-pad" style="margin-bottom:16px;">
+          <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin-bottom:20px;color:var(--ink);">Log Discard / Spoilage</div>
           <div class="fg"><label class="fl">Product</label><select class="fs" id="sp-prod"><option value="">Select product...</option></select></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div class="fg"><label class="fl">Quantity</label><input type="number" class="fi" id="sp-qty" value="1" min="1"></div>
             <div class="fg"><label class="fl">Reason</label><select class="fs" id="sp-rsn"><option value="EXPIRED">Expired</option><option value="DAMAGED">Damaged</option><option value="OTHER">Other</option></select></div>
           </div>
-          <button class="btn btn-full" style="background:var(--amber);color:#fff;border-color:var(--amber);" onclick="logSpoi()">Record Discard</button>
+          <button class="btn btn-full" style="background:var(--amber);color:#fff;border-color:var(--amber);margin-top:8px;" onclick="logSpoi()">Record Discard</button>
         </div>
-        <div class="card" style="overflow:hidden;">
+        <div class="card" style="overflow:hidden;border:none;">
           <div class="sec-hdr"><div class="sec-title">Spoilage Log — This Week</div><div class="badge badge-red" id="sp-cnt">0 items</div></div>
           <div style="height:1px;background:var(--rule);"></div>
           <div id="sp-list"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--rule);background:var(--canvas);">
-            <span style="font-size:12.5px;font-weight:600;color:var(--ink-2);">Total Loss This Week</span>
-            <span style="font-family:'Sora',sans-serif;font-size:15px;font-weight:800;color:var(--red);" id="sp-tot">&#8377;0</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-top:1px solid var(--rule);background:var(--canvas);">
+            <span style="font-size:14px;font-weight:600;color:var(--ink-2);">Total Loss This Week</span>
+            <span style="font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:var(--red);" id="sp-tot">&#8377;0</span>
           </div>
         </div>
       </div>
@@ -500,26 +462,25 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
   </div>
 </div>
 
-<!-- ══════════ OWNER PAGE ══════════ -->
 <div id="own-page" class="page">
   <div class="app-header">
     <div class="amul-mark sm"><div class="amul-box"><div class="amul-word">Amul</div><div class="amul-sub">The Taste of India</div></div></div>
-    <div style="display:flex;align-items:center;gap:9px;">
+    <div style="display:flex;align-items:center;gap:12px;">
       <div class="lang-toggle">
         <button class="lang-opt on" id="le" onclick="setLang('en')">EN</button>
         <button class="lang-opt" id="lh" onclick="setLang('hi')">&#2361;&#2367;&#2344;&#2381;&#2342;</button>
       </div>
-      <button class="btn btn-ghost" onclick="goLand()" style="font-size:12px;padding:5px 9px;border:1px solid var(--rule);border-radius:var(--r-sm);color:var(--ink-3);">Exit</button>
+      <button class="btn btn-secondary btn-sm" onclick="goLand()">Exit</button>
     </div>
   </div>
 
   <div class="content">
-    <div style="padding:12px 18px 0;display:flex;justify-content:space-between;align-items:flex-end;">
+    <div style="padding:24px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;">
       <div>
-        <div style="font-family:'Sora',sans-serif;font-size:17px;font-weight:800;color:var(--ink);" data-en="Store Overview" data-hi="&#2360;&#2381;&#2335;&#2379;&#2352; &#2344;&#2332;&#2352;&#2367;&#2351;&#2366;">Store Overview</div>
-        <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;" id="own-dt"></div>
+        <div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--ink);" data-en="Store Overview" data-hi="&#2360;&#2381;&#2335;&#2379;&#2352; &#2344;&#2332;&#2352;&#2367;&#2351;&#2366;">Store Overview</div>
+        <div style="font-size:13px;font-weight:500;color:var(--ink-3);margin-top:4px;" id="own-dt"></div>
       </div>
-      <div style="font-size:11px;color:var(--ink-3);">IISER Mohali (S001)</div>
+      <div style="font-size:12px;font-weight:600;color:var(--ink-3);background:var(--surface);padding:6px 12px;border-radius:20px;border:1px solid var(--rule);">IISER Mohali (S001)</div>
     </div>
 
     <div id="alert-banners"></div>
@@ -532,7 +493,7 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
       </div>
       <div class="card stat-card">
         <div class="stat-lbl" data-en="Top Seller" data-hi="&#2360;&#2348;&#2360;&#2375; &#2332;&#2381;&#2351;&#2366;&#2342;&#2366; &#2348;&#2367;&#2325;&#2366;">Top Seller</div>
-        <div class="stat-val" style="font-size:13px;line-height:1.3;" id="ow-top">—</div>
+        <div class="stat-val" style="font-size:16px;line-height:1.4;" id="ow-top">—</div>
         <div class="stat-sub" id="ow-top-sub">—</div>
       </div>
       <div class="card stat-card">
@@ -547,75 +508,71 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
       </div>
     </div>
 
-    <!-- Insights -->
-    <div class="sec-hdr" style="margin-top:6px;">
+    <div class="sec-hdr" style="margin-top:8px;">
       <div class="sec-title" data-en="Intelligence &amp; Insights" data-hi="&#2350;&#2369;&#2326;&#2381;&#2351; &#2332;&#2366;&#2344;&#2325;&#2366;&#2352;&#2368;">Intelligence &amp; Insights</div>
       <div class="badge badge-red" id="ins-cnt">5</div>
     </div>
-    <div style="padding:0 16px;" id="ins-list"></div>
+    <div style="padding:0 20px;" id="ins-list"></div>
 
-    <!-- Revenue Chart -->
-    <div class="sec-hdr" style="margin-top:8px;">
+    <div class="sec-hdr" style="margin-top:16px;">
       <div class="sec-title" data-en="Revenue — Last 7 Days" data-hi="&#2310;&#2351; — 7 &#2342;&#2367;&#2344;">Revenue — Last 7 Days</div>
     </div>
-    <div class="card" style="margin:0 16px 12px;padding:16px 16px 12px;">
+    <div class="card" style="margin:0 20px 16px;padding:20px;border:none;">
       <div class="chart-bars" id="chart-b"></div>
-      <div style="display:flex;gap:4px;margin-top:7px;" id="chart-l"></div>
-      <div style="height:1px;background:var(--rule);margin:10px 0;"></div>
+      <div style="display:flex;gap:6px;margin-top:10px;" id="chart-l"></div>
+      <div style="height:1px;background:var(--rule);margin:16px 0;"></div>
       <div style="display:flex;justify-content:space-between;">
-        <div><div class="lbl">7-Day Avg</div><div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-top:3px;" id="rev-avg">—</div></div>
-        <div style="text-align:right;"><div class="lbl">Best Day</div><div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-top:3px;" id="rev-best">—</div></div>
+        <div><div class="lbl">7-Day Avg</div><div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-top:4px;" id="rev-avg">—</div></div>
+        <div style="text-align:right;"><div class="lbl">Best Day</div><div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);margin-top:4px;" id="rev-best">—</div></div>
       </div>
     </div>
 
-    <!-- Inventory Health -->
-    <div class="sec-hdr">
+    <div class="sec-hdr" style="margin-top:8px;">
       <div class="sec-title" data-en="Inventory Health" data-hi="&#2360;&#2381;&#2335;&#2377;&#2325; &#2325;&#2368; &#2360;&#2381;&#2341;&#2367;&#2340;&#2367;">Inventory Health</div>
     </div>
-    <div class="card" style="margin:0 16px 12px;padding:14px 16px;">
+    <div class="card" style="margin:0 20px 16px;padding:20px;border:none;">
       <div class="hbar-row">
         <div class="hbar-lbl">Overall</div>
         <div class="hbar-track"><div class="hbar-fill" id="hf" style="width:75%;background:var(--green);"></div></div>
         <div class="hbar-val" id="hv">75%</div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;">
-        <div style="padding:10px;background:var(--red-dim);border-radius:var(--r-sm);text-align:center;">
-          <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--red);" id="hc-exp">0</div>
-          <div class="lbl" style="margin-top:2px;" data-en="Expiring 3d" data-hi="3&#2342; Expire">Expiring 3d</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px;">
+        <div style="padding:16px 12px;background:var(--red-dim);border-radius:var(--r);text-align:center;border:1px solid rgba(211,47,47,0.1);">
+          <div style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--red);" id="hc-exp">0</div>
+          <div class="lbl" style="margin-top:4px;" data-en="Expiring 3d" data-hi="3&#2342; Expire">Expiring 3d</div>
         </div>
-        <div style="padding:10px;background:var(--amber-dim);border-radius:var(--r-sm);text-align:center;">
-          <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--amber);" id="hc-dead">0</div>
-          <div class="lbl" style="margin-top:2px;" data-en="Dead Stock" data-hi="&#2348;&#2367;&#2344;&#2366; &#2348;&#2367;&#2325;&#2366;">Dead Stock</div>
+        <div style="padding:16px 12px;background:var(--amber-dim);border-radius:var(--r);text-align:center;border:1px solid rgba(230,81,0,0.1);">
+          <div style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--amber);" id="hc-dead">0</div>
+          <div class="lbl" style="margin-top:4px;" data-en="Dead Stock" data-hi="&#2348;&#2367;&#2344;&#2366; &#2348;&#2367;&#2325;&#2366;">Dead Stock</div>
         </div>
-        <div style="padding:10px;background:var(--canvas);border:1px solid var(--rule);border-radius:var(--r-sm);text-align:center;">
-          <div style="font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:var(--ink-3);" id="hc-oos">0</div>
-          <div class="lbl" style="margin-top:2px;" data-en="Out of Stock" data-hi="&#2360;&#2381;&#2335;&#2377;&#2325; &#2326;&#2340;&#2381;&#2350;">Out of Stock</div>
+        <div style="padding:16px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);text-align:center;box-shadow:var(--sh-xs);">
+          <div style="font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:var(--ink-3);" id="hc-oos">0</div>
+          <div class="lbl" style="margin-top:4px;" data-en="Out of Stock" data-hi="&#2360;&#2381;&#2335;&#2377;&#2325; &#2326;&#2340;&#2381;&#2350;">Out of Stock</div>
         </div>
       </div>
     </div>
 
-    <!-- Demand Board -->
-    <div class="sec-hdr"><div class="sec-title" data-en="Demand Board" data-hi="&#2350;&#2366;&#2306;&#2327; &#2348;&#2379;&#2352;&#2381;&#2337;">Demand Board</div></div>
-    <div class="dmd-grid" style="margin-bottom:20px;">
-      <div class="dmd-cell" style="background:var(--green-dim);">
+    <div class="sec-hdr" style="margin-top:8px;"><div class="sec-title" data-en="Demand Board" data-hi="&#2350;&#2366;&#2306;&#2327; &#2348;&#2379;&#2352;&#2381;&#2337;">Demand Board</div></div>
+    <div class="dmd-grid" style="margin-bottom:32px;">
+      <div class="dmd-cell" style="background:var(--green-dim);border-color:rgba(46,125,50,0.1);">
         <div class="dmd-num" style="color:var(--green);" id="db-est">8</div>
         <div class="dmd-lbl" data-en="Established" data-hi="&#2360;&#2381;&#2341;&#2366;&#2346;&#2367;&#2340;">Established</div>
       </div>
-      <div class="dmd-cell" style="background:var(--blue-dim);">
+      <div class="dmd-cell" style="background:var(--blue-dim);border-color:rgba(21,101,192,0.1);">
         <div class="dmd-num" style="color:var(--blue);" id="db-val">2</div>
         <div class="dmd-lbl" data-en="Validation" data-hi="&#2346;&#2352;&#2368;&#2352;&#2381;&#2359;&#2339;">Validation</div>
       </div>
-      <div class="dmd-cell" style="background:#FFF7E0;">
-        <div class="dmd-num" style="color:#7A4F00;" id="db-tri">1</div>
+      <div class="dmd-cell" style="background:#FFF8E1;border-color:rgba(245,127,23,0.1);">
+        <div class="dmd-num" style="color:#F57F17;" id="db-tri">1</div>
         <div class="dmd-lbl" data-en="Trial" data-hi="&#2344;&#2351;&#2366;">Trial</div>
       </div>
-      <div class="dmd-cell" style="background:var(--red-dim);">
+      <div class="dmd-cell" style="background:var(--red-dim);border-color:rgba(211,47,47,0.1);">
         <div class="dmd-num" style="color:var(--red);" id="db-dead">1</div>
         <div class="dmd-lbl" data-en="Dead / Review" data-hi="&#2348;&#2306;&#2342; / &#2342;&#2375;&#2326;&#2375;&#2306;">Dead / Review</div>
       </div>
     </div>
 
-    <div style="padding:0 18px 20px;text-align:center;font-size:11px;color:var(--ink-4);">Last updated: Today, 09:15 AM IST &nbsp;&middot;&nbsp; IISER Mohali (S001)</div>
+    <div style="padding:0 20px 24px;text-align:center;font-size:12px;color:var(--ink-4);font-weight:500;">Last updated: Today, 09:15 AM IST &nbsp;&middot;&nbsp; IISER Mohali (S001)</div>
   </div>
 </div>
 
@@ -623,7 +580,7 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; }
 
 <script>
 /* ─── STATE ─── */
-const S={sales:[],spoilage:[],lang:'en',selP:null,selQ:1,cat:'ALL',srch:'',pin:'',opin:'',npOpen:false};
+const S={sales:[],spoilage:[],lang:'en',cart:[],cat:'ALL',srch:'',pin:'',opin:'',npOpen:false};
 let INV=[
   {id:'P001',name:'Amul Butter 100g',      cat:'DAIRY',    mrp:56, qty:3, demand:9.2,exDays:5,  phase:'ESTABLISHED',vel7:8.1, vel30:7.5},
   {id:'P002',name:'Amul Dahi 400g',         cat:'DAIRY',    mrp:44, qty:2, demand:8.7,exDays:3,  phase:'ESTABLISHED',vel7:6.5, vel30:6.0},
@@ -667,46 +624,104 @@ function rfOC(){for(let i=0;i<6;i++){const c=$('oc'+i);if(i<S.opin.length){c.tex
 function opOK(){if(S.opin==='123456'){hideM('own-modal');initOwner();showPg('own-page');}else{toast('Incorrect passcode. Try 123456','error');S.opin='';rfOC();}}
 
 /* ─── MANAGER INIT ─── */
-function initMgr(){$('sess-lbl').textContent=sessStr()+' SESSION';renderProds();renderStk();initASF();initSPF();renderSPLog();syncRev();}
+function initMgr(){$('sess-lbl').textContent=sessStr()+' SESSION';renderProds();renderCart();renderStk();initASF();initSPF();renderSPLog();syncRev();}
 
-/* ─── PRODUCTS ─── */
+/* ─── PRODUCTS & CART ─── */
 function fProds(){return INV.filter(p=>(S.cat==='ALL'||p.cat===S.cat)&&(!S.srch||p.name.toLowerCase().includes(S.srch.toLowerCase())));}
 function stkBadge(p){if(p.qty===0)return{cls:'badge-gray',t:'Out of Stock'};if(p.qty<=1)return{cls:'badge-red',t:'Critical \u2014 '+p.qty+' left'};if(p.qty<=3)return{cls:'badge-amber',t:'Low \u2014 '+p.qty+' left'};return{cls:'badge-green',t:p.qty+' in stock'};}
 
 function renderProds(){
   const prods=fProds();$('p-count').textContent=prods.length+' product'+(prods.length!==1?'s':'');
   const list=$('prod-list');
-  if(!prods.length){list.innerHTML='<div style="padding:28px;text-align:center;color:var(--ink-3);font-size:13px;">No products match your filter.</div>';return;}
+  if(!prods.length){list.innerHTML='<div style="padding:40px 20px;text-align:center;color:var(--ink-3);font-size:14px;font-weight:500;">No products match your filter.</div>';return;}
   list.innerHTML=prods.map(p=>{
     const{cls,t}=stkBadge(p);
-    const sel=S.selP&&S.selP.id===p.id;
+    const inCart=S.cart.find(x=>x.id===p.id);
     const oos=p.qty===0;const low=p.qty>0&&p.qty<=3;
-    return `<div class="prod-item${sel?' sel':''}${oos?' oos':''}${!sel&&low?' low':''}" onclick="selProd('${p.id}')">
+    return `<div class="prod-item${inCart?' sel':''}${oos?' oos':''}${!inCart&&low?' low':''}" onclick="selProd('${p.id}')">
       <div><div class="pi-name">${p.name}</div><div class="pi-meta">${p.cat.replace('_',' ')} &nbsp;&middot;&nbsp; ${p.phase}</div></div>
       <div class="pi-right"><div class="pi-price">${inr(p.mrp)}</div><div class="badge ${cls}">${t}</div></div>
     </div>`;
   }).join('');
 }
-function setCat(c,el){S.cat=c;S.selP=null;S.selQ=1;document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderProds();$('sale-box').innerHTML='';}
+function setCat(c,el){S.cat=c;document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderProds();}
 function filterP(){S.srch=$('srch-inp').value;renderProds();}
-function selProd(id){const p=INV.find(x=>x.id===id);if(!p||p.qty===0){toast('Out of stock. Cannot record sale.','error');return;}S.selP=p;S.selQ=1;renderProds();renderSaleBox();}
-function clearSel(){S.selP=null;S.selQ=1;renderProds();$('sale-box').innerHTML='';}
 
-function renderSaleBox(){
-  const p=S.selP;if(!p)return;
-  $('sale-box').innerHTML=`<div class="sale-confirm">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2px;">
-      <div><div class="sc-name">${p.name}</div><div class="sc-sub">${inr(p.mrp)} per unit &nbsp;&middot;&nbsp; ${p.qty} unit${p.qty!==1?'s':''} in stock</div></div>
-      <button class="btn btn-ghost" onclick="clearSel()" style="font-size:16px;padding:3px 7px;">&times;</button>
-    </div>
-    <div class="qty-row"><button class="qty-btn" onclick="chQ(-1)">&#8722;</button><div class="qty-val" id="qv">${S.selQ}</div><button class="qty-btn" onclick="chQ(1)">+</button></div>
-    <div class="total-row"><div class="total-lbl">Total Amount</div><div class="total-val" id="tv">${inr(p.mrp*S.selQ)}</div></div>
-    <button class="btn btn-primary btn-full" onclick="recSale()">Confirm Sale</button>
-  </div>`;
-  $('sale-box').scrollIntoView({behavior:'smooth',block:'nearest'});
+function selProd(id){
+  const p=INV.find(x=>x.id===id);
+  if(!p||p.qty===0){toast('Out of stock. Cannot add to order.','error');return;}
+  let cartItem=S.cart.find(x=>x.id===id);
+  if(cartItem){
+    if(cartItem.qty<p.qty) cartItem.qty++;
+    else toast('Maximum available stock reached for this item','warning');
+  } else {
+    S.cart.unshift({id:p.id, name:p.name, mrp:p.mrp, maxQty:p.qty, qty:1});
+  }
+  renderProds();
+  renderCart();
 }
-function chQ(d){const p=S.selP;if(!p)return;const nq=S.selQ+d;if(nq<1||nq>p.qty)return;S.selQ=nq;const qv=$('qv'),tv=$('tv');if(qv)qv.textContent=S.selQ;if(tv)tv.textContent=inr(p.mrp*S.selQ);}
-function recSale(){const p=S.selP;if(!p||p.qty<S.selQ){toast('Insufficient stock.','error');return;}S.sales.push({name:p.name,pid:p.id,qty:S.selQ,val:p.mrp*S.selQ});const item=INV.find(x=>x.id===p.id);item.qty=Math.max(0,item.qty-S.selQ);WKR[6]+=p.mrp*S.selQ;const gone=item.qty===0;toast(S.selQ+'x '+p.name+' recorded','success');clearSel();syncRev();if(gone)toast(p.name+' is now out of stock — check owner dashboard','warning');}
+
+function clearCart(){S.cart=[];renderProds();renderCart();}
+
+function chCQ(id,d){
+  let c=S.cart.find(x=>x.id===id);
+  if(!c)return;
+  c.qty+=d;
+  if(c.qty<=0) S.cart=S.cart.filter(x=>x.id!==id);
+  else if(c.qty>c.maxQty) c.qty=c.maxQty;
+  renderProds();
+  renderCart();
+}
+
+function renderCart(){
+  const sb=$('sale-box');
+  if(!S.cart.length){sb.innerHTML='';return;}
+  let totalAmt=0;
+  let html=`<div class="sale-confirm">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:16px;color:var(--ink);">Current Order</div>
+      <button class="btn btn-ghost" onclick="clearCart()" style="padding:4px 8px;font-size:12px;color:var(--red);">Clear All</button>
+    </div>
+    <div style="max-height:180px;overflow-y:auto;padding-right:4px;margin-bottom:8px;">`;
+  
+  S.cart.forEach(c=>{
+    totalAmt+=c.mrp*c.qty;
+    html+=`<div class="cart-item-row">
+      <div style="flex:1;"><div style="font-weight:600;font-size:14px;color:var(--ink);">${c.name}</div><div style="font-size:12px;color:var(--ink-3);margin-top:2px;">${inr(c.mrp)}</div></div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="cart-qty-btn" onclick="chCQ('${c.id}',-1)">&#8722;</button>
+        <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;width:16px;text-align:center;">${c.qty}</div>
+        <button class="cart-qty-btn" onclick="chCQ('${c.id}',1)">+</button>
+      </div>
+    </div>`;
+  });
+  
+  html+=`</div>
+    <div class="total-row"><div class="total-lbl">Total Amount</div><div class="total-val">${inr(totalAmt)}</div></div>
+    <button class="btn btn-primary btn-full" onclick="recSale()">Checkout (${S.cart.length} item${S.cart.length!==1?'s':''})</button>
+  </div>`;
+  
+  sb.innerHTML=html;
+  sb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function recSale(){
+  if(!S.cart.length)return;
+  let totalUnits=0;
+  S.cart.forEach(c=>{
+    const p=INV.find(x=>x.id===c.id);
+    if(p){
+      p.qty=Math.max(0,p.qty-c.qty);
+      S.sales.push({name:p.name,pid:p.id,qty:c.qty,val:c.mrp*c.qty});
+      WKR[6]+=c.mrp*c.qty;
+      totalUnits+=c.qty;
+    }
+  });
+  toast(`Order completed successfully: ${totalUnits} units sold`,'success');
+  clearCart();
+  syncRev();
+  renderStk();
+}
 
 /* ─── STOCK LIST ─── */
 function renderStk(){
@@ -720,20 +735,20 @@ function renderStk(){
   let html='';
   groups.forEach(g=>{
     const items=INV.filter(g.f);if(!items.length)return;
-    html+=`<div class="card stk-section" style="margin:0 16px 10px;overflow:hidden;">
-      <div class="stk-sec-hdr"><span class="dot ${g.dc}"></span><span class="stk-ssh" style="color:${g.tc};">${g.lbl}</span><span class="badge ${g.bc}" style="margin-left:8px;">${items.length}</span></div>
-      <div style="font-size:11.5px;color:var(--ink-3);padding:0 18px 8px;">${g.sub}</div>
+    html+=`<div class="card stk-section" style="margin:0 20px 20px;overflow:hidden;">
+      <div class="stk-sec-hdr"><span class="dot ${g.dc}"></span><span class="stk-ssh" style="color:${g.tc};">${g.lbl}</span><span class="badge ${g.bc}" style="margin-left:auto;">${items.length}</span></div>
+      <div style="font-size:13px;color:var(--ink-3);padding:0 20px 12px;">${g.sub}</div>
       <div style="height:1px;background:var(--rule);"></div>`;
     items.forEach(p=>{
       const daysStk=p.vel7>0?(p.qty/p.vel7*7).toFixed(1):'—';
       const dtag=dTag(p.demand);
       html+=`<div class="stk-row"><div><div class="stk-name">${p.name}</div><div class="stk-sub">Expires in ${p.exDays}d &nbsp;&middot;&nbsp; ${p.qty===0?'Score '+p.demand+'/10':daysStk+'d of stock'}</div></div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;"><div class="stk-num" style="color:${p.qty===0?'var(--ink-3)':p.qty<=1?'var(--red)':p.qty<=3?'var(--amber)':'var(--green)'};">${p.qty}</div>${p.qty===0?`<div class="badge ${dtag.cls}">${dtag.t}</div>`:''}</div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;"><div class="stk-num" style="color:${p.qty===0?'var(--ink-3)':p.qty<=1?'var(--red)':p.qty<=3?'var(--amber)':'var(--green)'};">${p.qty}</div>${p.qty===0?`<div class="badge ${dtag.cls}">${dtag.t}</div>`:''}</div>
       </div>`;
     });
     html+='</div>';
   });
-  wrap.innerHTML=html||'<div style="padding:32px;text-align:center;color:var(--ink-3);">No data.</div>';
+  wrap.innerHTML=html||'<div style="padding:40px 20px;text-align:center;color:var(--ink-3);font-size:14px;font-weight:500;">No data.</div>';
 }
 function dTag(score){if(score>=8.5)return{cls:'badge-red',t:'Order ASAP'};if(score>=7.0)return{cls:'badge-yellow',t:'Order This Week'};return{cls:'badge-gray',t:'Low Priority'};}
 
@@ -771,7 +786,7 @@ function confirmStock(){
 function initSPF(){const s=$('sp-prod');if(!s)return;s.innerHTML='<option value="">Select product...</option>'+INV.filter(p=>p.qty>0).map(p=>`<option value="${p.id}">${p.name} (${p.qty} units)</option>`).join('');}
 function renderSPLog(){
   const list=$('sp-list');if(!list)return;
-  if(!S.spoilage.length){list.innerHTML='<div style="padding:18px;text-align:center;color:var(--ink-3);font-size:12.5px;">No spoilage recorded this week.</div>';$('sp-cnt').textContent='0 items';$('sp-tot').textContent=inr(0);const owL=$('ow-loss');if(owL)owL.textContent=inr(0);return;}
+  if(!S.spoilage.length){list.innerHTML='<div style="padding:24px 20px;text-align:center;color:var(--ink-3);font-size:13.5px;font-weight:500;">No spoilage recorded this week.</div>';$('sp-cnt').textContent='0 items';$('sp-tot').textContent=inr(0);const owL=$('ow-loss');if(owL)owL.textContent=inr(0);return;}
   list.innerHTML=S.spoilage.map(l=>`<div class="sp-row"><div><div class="sp-name">${l.name}</div><div class="sp-meta">${l.date||'Today'} &nbsp;&middot;&nbsp; ${l.reason} &nbsp;&middot;&nbsp; ${l.qty} unit${l.qty!==1?'s':''}</div></div><div class="sp-loss">&#8722;${inr(l.loss)}</div></div>`).join('');
   const total=S.spoilage.reduce((a,l)=>a+l.loss,0);
   $('sp-tot').textContent=inr(total);$('sp-cnt').textContent=S.spoilage.length+' items';
@@ -792,7 +807,6 @@ function swPanel(n){['sale','stock','addstock','spoilage'].forEach(x=>{$('panel-
 function syncRev(){
   const rev=todayRev(),fmt=inr(rev);
   const mR=$('mgr-rev');if(mR)mR.textContent=fmt;
-  const lR=$('land-rev');if(lR)lR.textContent=rev>0?fmt:'—';
   const oR=$('ow-rev');if(oR)oR.textContent=fmt;
   const cnt=S.sales.length,oT=$('ow-txn');if(oT)oT.textContent=cnt+' transaction'+(cnt!==1?'s':'');
   const counts={};S.sales.forEach(t=>{counts[t.name]=(counts[t.name]||0)+t.qty;});
@@ -879,7 +893,7 @@ function buildAlertBanners(top5){
   const bl=$('alert-banners');if(!bl)return;
   const crits=top5.filter(i=>i.type==='critical').slice(0,2);
   if(!crits.length){bl.innerHTML='';return;}
-  bl.innerHTML=crits.map(c=>`<div class="alert-banner ab-r"><span class="dot dot-red" style="margin-top:4px;flex-shrink:0;"></span><div><div class="ab-title">${c.title}</div>${c.desc}</div></div>`).join('');
+  bl.innerHTML=crits.map(c=>`<div class="alert-banner ab-r"><span class="dot dot-red" style="margin-top:5px;flex-shrink:0;"></span><div><div class="ab-title">${c.title}</div>${c.desc}</div></div>`).join('');
 }
 
 /* ─── HEALTH PANEL ─── */
@@ -897,8 +911,8 @@ function buildHealth(){
 function buildChart(){
   const bEl=$('chart-b'),lEl=$('chart-l');if(!bEl)return;
   const data=[...WKR.slice(0,6),todayRev()],max=Math.max(...data,1);
-  bEl.innerHTML=data.map((v,i)=>{const h=Math.max(3,Math.round(v/max*68));return `<div class="cbar-wrap"><div class="cbar${i===6?' today':''}" style="height:${h}px;" title="${inr(v)}"></div></div>`;}).join('');
-  if(lEl)lEl.innerHTML=WKD.map((d,i)=>`<div style="flex:1;text-align:center;font-size:10px;color:${i===6?'var(--red)':'var(--ink-3)'};font-weight:${i===6?700:600};">${d}</div>`).join('');
+  bEl.innerHTML=data.map((v,i)=>{const h=Math.max(4,Math.round(v/max*80));return `<div class="cbar-wrap"><div class="cbar${i===6?' today':''}" style="height:${h}px;" title="${inr(v)}"></div></div>`;}).join('');
+  if(lEl)lEl.innerHTML=WKD.map((d,i)=>`<div style="flex:1;text-align:center;font-size:11px;color:${i===6?'var(--red)':'var(--ink-3)'};font-weight:${i===6?700:600};">${d}</div>`).join('');
   const valid=data.filter(v=>v>0),avg=Math.round(valid.reduce((a,v)=>a+v,0)/(valid.length||1));
   const best=Math.max(...data),bestD=WKD[data.indexOf(best)];
   const rA=$('rev-avg'),rB=$('rev-best');if(rA)rA.textContent=inr(avg);if(rB)rB.textContent=inr(best)+' ('+bestD+')';
@@ -909,7 +923,7 @@ function setLang(l){S.lang=l;$('le').classList.toggle('on',l==='en');$('lh').cla
 
 /* ─── TOAST ─── */
 let _tt;
-function toast(msg,type=''){const el=$('toast');el.textContent=msg;el.className='toast t-'+(type||'success');void el.offsetWidth;el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),2800);}
+function toast(msg,type=''){const el=$('toast');el.textContent=msg;el.className='toast t-'+(type||'success');void el.offsetWidth;el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),3000);}
 
 /* ─── BOOT ─── */
 window.addEventListener('DOMContentLoaded',()=>{syncRev();});
